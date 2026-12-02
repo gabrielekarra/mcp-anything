@@ -1,7 +1,8 @@
 {
   "name": "mcp-anything",
   "description": "Generate a full MCP server from a codebase, an API spec, or a plain-language brief using mcp-anything.",
-  "version": "0.3.0",
+  "version": "0.3.1",
+  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "gabrielekarra",
     "url": "https://github.com/gabrielekarra"

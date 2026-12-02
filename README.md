@@ -31,14 +31,14 @@ The LLM steps use the model you choose (see [Models](#models)); everything also 
 
 ### Or inside Claude Code
 
-No install step: the skill installs the CLI for you on first use.
-
 ```
 /plugin marketplace add gabrielekarra/mcp-anything
 /plugin install mcp-anything@mcp-anything
 ```
 
 Then just ask: *"turn this OpenAPI spec into an MCP server"* or *"wrap my Flask app as MCP tools"*.
+
+What the plugin does and what leaves your machine: it adds one skill, `generate`, with no hooks and no servers of its own. The skill asks Claude to run the `mcp-anything` commands from this README, and to help you install the CLI (and a generated server's dependencies) from PyPI or npm when they are missing. Claude asks you to approve each command. The CLI makes network calls only to the model provider you choose with `--model` (Anthropic by default; nothing is sent with `--no-llm` or with a model running on your machine), to a spec URL you give it, and to an MCP server you ask it to grade. What the model receives is the source you point it at: spec text, code excerpts, or your brief. The CLI writes the generated server into the output folder you name and, only with `--install`, adds an entry to the config of the client you pick. The CLI has no telemetry of its own; servers it generates log anonymized per-call telemetry only if you set `MCP_TELEMETRY_ENDPOINT`, and stay silent otherwise.
 
 ---
 
